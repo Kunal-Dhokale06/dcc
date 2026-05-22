@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #f4f6fa;
+  --color-navy-100: #e7edf5;
+  --color-navy-200: #cad6e7;
+  --color-navy-300: #9cb4d2;
+  --color-navy-400: #688cb8;
+  --color-navy-500: #466e9c;
+  --color-navy-600: #35557f;
+  --color-navy-700: #2c4667;
+  --color-navy-800: #273c56;
+  --color-navy-900: #0f172a; /* Slate 900 Navy */
+  --color-navy-950: #0b0f19; /* Deeper Navy */
+
+  --color-chemgreen-50: #ecfdf5;
+  --color-chemgreen-100: #d1fae5;
+  --color-chemgreen-200: #a7f3d0;
+  --color-chemgreen-300: #6ee7b7;
+  --color-chemgreen-400: #34d399;
+  --color-chemgreen-500: #10b981; /* Emerald 500 */
+  --color-chemgreen-600: #059669;
+  --color-chemgreen-700: #047857;
+  --color-chemgreen-800: #065f46;
+  --color-chemgreen-900: #064e3b;
+  --color-chemgreen-950: #022c22;
+  
+  --color-chemgreen-accent: #00ff87; /* Bioluminescent Green */
+  
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --surface: #f8fafc;
+  --surface-muted: #eff6ff;
+  --border: #e2e8f0;
+  --muted: #64748b;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --surface: #081223;
+  --surface-muted: #0f172a;
+  --border: #1f2937;
+  --muted: #94a3b8;
+}
+
+/* Custom Base Styles */
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  color-scheme: light dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+}
+
+p, label, input, textarea, select, button {
+  letter-spacing: 0.01em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+input,
+textarea,
+select {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.95);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: rgba(15, 23, 42, 0.95);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(16, 185, 129, 0.8);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+::placeholder {
+  color: var(--muted);
+}
+
+/* Glassmorphism Cards */
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.glass-card-dark {
+  background: rgba(11, 15, 25, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.12);
+}
+
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #10b981;
+  border-radius: 5px;
+  border: 2px solid #0f172a;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #34d399;
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Custom Gradients */
+.gradient-text-green-navy {
+  background: linear-gradient(135deg, #10b981 0%, #0b0f19 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-green-accent {
+  background: linear-gradient(135deg, #00ff87 0%, #6ee7b7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Micro-animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 6s infinite;
+}
